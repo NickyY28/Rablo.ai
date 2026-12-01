@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse products and try the Rablo Products API."
+    />
+    <title>Rablo Products</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Rablo<span>Products</span></a>
+      <div class="session-area">
+        <span id="session-label" class="session-label">Public access</span>
+        <button id="logout-button" class="button button-outline" hidden>
+          Log out
+        </button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <p class="eyebrow">PRODUCTS API</p>
+        <h1>Find your next favorite.</h1>
+        <p>Browse the catalog, filter products, or sign in to manage it.</p>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section id="auth-section" class="panel auth-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h2 id="auth-heading">Welcome back</h2>
+          </div>
+          <div class="auth-tabs" role="group" aria-label="Account action">
+            <button class="tab active" type="button" data-auth-mode="login">
+              Log in
+            </button>
+            <button class="tab" type="button" data-auth-mode="signup">
+              Sign up
+            </button>
+          </div>
+        </div>
+        <form id="auth-form" class="form-grid">
+          <label class="field field-wide">
+            Email
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </label>
+          <label class="field field-wide">
+            Password
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="8"
+              required
+            />
+            <span class="field-hint">Use at least 8 characters.</span>
+          </label>
+          <button id="auth-submit" class="button button-primary field-wide">
+            Log in
+          </button>
+        </form>
+      </section>
+
+      <section id="add-product-section" class="panel" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AUTHENTICATED ACTION</p>
+            <h2>Add a product</h2>
+          </div>
+          <span class="tag">Protected</span>
+        </div>
+        <form id="product-form" class="form-grid">
+          <label class="field">
+            Product ID
+            <input name="productId" type="text" required />
+          </label>
+          <label class="field">
+            Name
+            <input name="name" type="text" required />
+          </label>
+          <label class="field">
+            Price
+            <input name="price" type="number" min="0" step="any" required />
+          </label>
+          <label class="field">
+            Company
+            <input name="company" type="text" required />
+          </label>
+          <label class="field">
+            Featured
+            <select name="featured" required>
+              <option value="">Choose one</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+          <label class="field">
+            Rating <span class="optional">(optional)</span>
+            <input name="rating" type="number" min="0" max="5" step="any" />
+          </label>
+          <label class="field field-wide">
+            Created at
+            <input name="createdAt" type="datetime-local" required />
+          </label>
+          <button class="button button-primary field-wide">Add product</button>
+        </form>
+      </section>
+
+      <section class="catalog-section">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">THE CATALOG</p>
+            <h2>Products</h2>
+          </div>
+          <form id="filter-form" class="filter-form">
+            <label class="visually-hidden" for="filter-type">Filter products</label>
+            <select id="filter-type" name="type">
+              <option value="all">All products</option>
+              <option value="featured">Featured</option>
+              <option value="price-less-than">Price below</option>
+              <option value="rating-higher-than">Rating above</option>
+            </select>
+            <label class="visually-hidden" for="filter-value">Filter value</label>
+            <input
+              id="filter-value"
+              name="value"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="Value"
+              hidden
+            />
+            <button class="button button-outline">Apply</button>
+          </form>
+        </div>
+        <div id="product-list" class="product-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Rablo Products API · Public browsing, protected product management</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
