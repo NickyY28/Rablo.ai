@@ -99,9 +99,9 @@ function setAuthMode(mode) {
 }
 
 function formatPrice(value) {
-  return new Intl.NumberFormat(undefined, {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
   }).format(value);
 }
 
